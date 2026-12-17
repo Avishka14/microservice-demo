@@ -46,6 +46,16 @@ public class UserService {
                 .toList();
     }
 
+    public UserDTO validateUserByMobile(Long mobile){
+        Optional<User> optionalUser =  userRepository.findByMobile(mobile);
+        User user = optionalUser.get();
+        UserDTO dto = new UserDTO();
+        dto.setMobile(user.getMobile());
+        dto.setId(user.getId());
+        dto.setName(user.getName());
+        return dto;
+    }
+
 
 
 }
