@@ -13,6 +13,7 @@ public class EventService {
 
     private final EventRepository eventRepository;
 
+
     public EventService(EventRepository eventRepository) {
         this.eventRepository = eventRepository;
     }
@@ -42,6 +43,18 @@ public class EventService {
                         .dateTime(event.getDateTime())
                         .build())
                 .toList();
+    }
+
+    public EventDTO validateEventById(Long id){
+
+        Optional<Event> optionalEvent = eventRepository.findById(id);
+
+        EventDTO eventDTO = new EventDTO();
+        eventDTO.setId(optionalEvent.get().getId());
+        eventDTO.setName(optionalEvent.get().getName());
+        eventDTO.setDateTime(optionalEvent.get().getDateTime());
+        return eventDTO;
+
     }
 
 }

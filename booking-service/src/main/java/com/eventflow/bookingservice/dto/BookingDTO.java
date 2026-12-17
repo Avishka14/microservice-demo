@@ -12,6 +12,6 @@ import java.time.LocalDateTime;
 public class BookingDTO {
     private Long id;
     private LocalDateTime bookingDate;
-    private String eventName;
+    private Long eventId;
     private Long userMobile;
 }

@@ -1,6 +1,7 @@
 package com.eventflow.userservice.controller;
 
 import com.eventflow.userservice.dto.UserDTO;
+import com.eventflow.userservice.model.User;
 import com.eventflow.userservice.service.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -42,5 +43,14 @@ public class UserController {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(createdEvent);
     }
+
+    @GetMapping("/validate")
+    public ResponseEntity<UserDTO> validateUserByMobile(
+            @RequestParam Long mobile
+    ){
+        return ResponseEntity.ok(userService.validateUserByMobile(mobile));
+
+    }
+
 
 }
