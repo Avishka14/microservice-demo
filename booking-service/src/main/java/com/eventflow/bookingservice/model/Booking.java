@@ -21,7 +21,7 @@ public class Booking {
     private Long id;
 
     private LocalDateTime bookingDate;
-    private String eventName;
+    private Long eventId;
     private Long userMobile;
 
 }

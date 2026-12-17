@@ -43,5 +43,12 @@ public class EventController {
                 .body(createdEvent);
     }
 
+    @GetMapping("/validate")
+    public ResponseEntity<EventDTO> validateById(
+            @RequestParam Long id
+    ){
+        return ResponseEntity.ok(eventService.validateEventById(id));
+    }
+
 
 }
