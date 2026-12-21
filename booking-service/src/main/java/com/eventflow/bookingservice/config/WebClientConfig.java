@@ -16,12 +16,12 @@ public class WebClientConfig {
 
     @Bean
     public WebClient userWebClient(){
-        return webClientBuilder().baseUrl("http://user-service/api/user/").build();
+        return webClientBuilder().baseUrl("http://apigateway/api").build();
     }
 
     @Bean
     public WebClient eventWebClient(){
-        return webClientBuilder().baseUrl("http://event-microservice/api/event/").build();
+        return webClientBuilder().baseUrl("http://apigateway/api").build();
     }
 
 

@@ -22,6 +22,7 @@
     <module>user-service</module>
       <module>base</module>
       <module>servicediscovery</module>
+    <module>apigateway</module>
   </modules>
 
   <properties>

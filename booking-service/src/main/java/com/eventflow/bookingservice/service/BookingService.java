@@ -40,7 +40,7 @@ public class BookingService {
 
           UserDTO userResponse =  userWebClient.get()
                     .uri(uriBuilder -> uriBuilder
-                            .path("/validate")
+                            .path("/user/validate")
                             .queryParam("mobile", userId)
                             .build())
                     .retrieve()
@@ -49,7 +49,7 @@ public class BookingService {
 
           EventDTO eventResponse = eventWebClient.get()
                   .uri(uriBuilder -> uriBuilder
-                          .path("/validate")
+                          .path("/event/validate")
                           .queryParam("id", eventId)
                           .build())
                   .retrieve()
