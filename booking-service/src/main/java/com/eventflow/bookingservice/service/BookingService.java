@@ -8,6 +8,7 @@ import com.eventflow.bookingservice.model.Booking;
 import com.eventflow.bookingservice.repo.BookingRepository;
 import com.eventflow.eventmicroservice.dto.EventDTO;
 import com.eventflow.userservice.dto.UserDTO;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 
@@ -18,11 +19,16 @@ import java.util.Optional;
 public class BookingService {
 
     private final BookingRepository bookingRepository;
-    private final WebClient webClient;
+    private final WebClient userWebClient;
+    private final WebClient eventWebClient;
 
-    public BookingService(BookingRepository bookingRepository, WebClient webClient) {
+    public BookingService(BookingRepository bookingRepository,
+                          @Qualifier("userWebClient") WebClient userWebClient,
+                          @Qualifier("eventWebClient") WebClient eventWebClient) {
         this.bookingRepository = bookingRepository;
-        this.webClient = webClient;
+        this.userWebClient = userWebClient;
+        this.eventWebClient = eventWebClient;
+
     }
 
     public BookingResponse createBooking(BookingDTO bookingDTO){
@@ -32,24 +38,18 @@ public class BookingService {
 
         try{
 
-          UserDTO userResponse =  webClient.get()
+          UserDTO userResponse =  userWebClient.get()
                     .uri(uriBuilder -> uriBuilder
-                            .scheme("http")
-                            .host("localhost")
-                            .port(8083)
-                            .path("/api/user/validate")
+                            .path("/user/validate")
                             .queryParam("mobile", userId)
                             .build())
                     .retrieve()
                     .bodyToMono(UserDTO.class)
                     .block();
 
-          EventDTO eventResponse = webClient.get()
+          EventDTO eventResponse = eventWebClient.get()
                   .uri(uriBuilder -> uriBuilder
-                          .scheme("http")
-                          .host("localhost")
-                          .port(8081)
-                          .path("/api/event/validate")
+                          .path("/event/validate")
                           .queryParam("id", eventId)
                           .build())
                   .retrieve()
